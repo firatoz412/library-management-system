@@ -585,7 +585,7 @@ def returnBook(book_id):
         connection.close()
         
         
-#kitap ödünç aldığında...
+#kitap ödünç aldığında mail göndersin
 def send_borrow_mail_odunc(email, book_name):
     sender_email = os.getenv("EMAIL_SENDER")
     sender_password = os.getenv("EMAIL_PASSWORD")
@@ -616,7 +616,7 @@ Kütüphane Yönetim Sistemi
         print(f"Mail gönderilemedi: {type(e).__name__} - {e}")
 
 
-#Kitap iade edildiğinde...
+#Kitap iade edildiğinde mail göndersin
 def send_borrow_mail_iade(email, book_name):
     sender_email = os.getenv("EMAIL_SENDER")
     sender_password = os.getenv("EMAIL_PASSWORD")
@@ -647,7 +647,7 @@ Kütüphane Yönetim Sistemi
         print(f"Mail gönderilemedi: {type(e).__name__} - {e}")
         
 
-#ceza maili gönderme
+#ceza alan kullanıcıya mail göndersin
 def send_penalty_mail(email, book_name, end_date):
     sender_email = os.getenv("EMAIL_SENDER")
     sender_password = os.getenv("EMAIL_PASSWORD")

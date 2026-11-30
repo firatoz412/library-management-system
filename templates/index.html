@@ -1,108 +1,96 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kütüphane Yönetim Sistemi Anasayfası</title>
+    <title>Kütüphane Yönetim Sistemi</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="static/css/index.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
 </head>
 
 <body>
-    <div class="container">
-        <header>
-            <h1 class="yazi1">
-                <span class="register">
-                    <a href="{{ url_for('auth.register') }}"><i class="fa-solid fa-user-plus"></i> Kayıt Ol</a>
-                </span>
-                Kütüphane Yönetim Sistemi
-                <span class="logout">
-                    <a href="{{ url_for('auth.logout') }}"><i class="fa-solid fa-right-from-bracket"></i> Çıkış Yap</a>
-                </span>
-                 <span class="login">
-                    <a href="{{ url_for('auth.login') }}"> Giriş Yap</a>
-                </span>
-            </h1>
+    <div class="page">
+
+        <header class="topbar">
+            <a class="brand" href="/">
+                <i class="fa-solid fa-book-open-reader"></i>
+                <span>Kütüphane</span>
+            </a>
+
+            <nav class="auth-nav" aria-label="Hesap">
+                <a class="nav-link" href="{{ url_for('auth.login') }}">
+                    <i class="fa-solid fa-right-to-bracket"></i> Giriş Yap
+                </a>
+                <a class="nav-link nav-link--primary" href="{{ url_for('auth.register') }}">
+                    <i class="fa-solid fa-user-plus"></i> Kayıt Ol
+                </a>
+                <a class="nav-link" href="{{ url_for('auth.logout') }}">
+                    <i class="fa-solid fa-right-from-bracket"></i> Çıkış Yap
+                </a>
+            </nav>
         </header>
 
-        <main class="ortabar">
+        <section class="hero">
+            <h1>Kütüphane Yönetim Sistemi</h1>
+            <p>Kitapları listeleyin, aradığınızı bulun ve ödünç alın.</p>
+        </section>
 
-                <div class="menu-item listele">
-                    <div class="menu-content">
-                        <div class="menu-icon">
-                            <i class="fa-solid fa-list-ul"></i>
-                        </div>
-                        <div class="menu-text">
-                            <h3>Kitap Listesi</h3>
-                            <p>Tüm kitapları görüntüleyin</p>
-                        </div>
-                    </div>
-                    <a class="menu-link" href="{{url_for('books.list_books')}}"></a>
-                </div>
+        <main class="menu">
+            <a class="menu-card menu-card--list" href="{{ url_for('books.list_books') }}">
+                <span class="menu-icon"><i class="fa-solid fa-list-ul"></i></span>
+                <span class="menu-text">
+                    <h2>Kitap Listesi</h2>
+                    <p>Tüm kitapları görüntüleyin</p>
+                </span>
+            </a>
 
-                <div class="menu-item ara">
-                    <div class="menu-content">
-                        <div class="menu-icon">
-                            <i class="fa-solid fa-magnifying-glass"></i>
-                        </div>
-                        <div class="menu-text">
-                            <h3>Kitap Ara</h3>
-                            <p>Kitap araması yapın</p>
-                        </div>
-                    </div>
-                    <a class="menu-link" href="{{url_for('books.bookSearch')}}"></a>
-                </div>
+            <a class="menu-card menu-card--search" href="{{ url_for('books.bookSearch') }}">
+                <span class="menu-icon"><i class="fa-solid fa-magnifying-glass"></i></span>
+                <span class="menu-text">
+                    <h2>Kitap Ara</h2>
+                    <p>Başlığa veya yazara göre arayın</p>
+                </span>
+            </a>
 
-                <div class="menu-item listele">
-                    <div class="menu-content">
-                        <div class="menu-icon">
-                            <i class="fa-solid fa-book"></i>
-                        </div>
-                        <div class="menu-text">
-                            <h3>Kitap Ödüç Al</h3>
-                            <p>Kitap ödünç almak için tıklayın.</p>
-                        </div>
-                    </div>
-                    <a class="menu-link" href="{{url_for('books.list_books')}}"></a>
-                </div>
-
-            </div>
+            <a class="menu-card menu-card--borrow" href="{{ url_for('books.list_books') }}">
+                <span class="menu-icon"><i class="fa-solid fa-book"></i></span>
+                <span class="menu-text">
+                    <h2>Kitap Ödünç Al</h2>
+                    <p>Ödünç almak istediğiniz kitabı seçin</p>
+                </span>
+            </a>
         </main>
 
-        <div class="image-container">
-            <div class="ortabar2">
-                <img src="/static/images/library_images1.png" alt="resim eklenemedi.">
-            </div>
-
-            <div class="ortabar3">
-                <img src="/static/images/library_images2.png" alt="resim eklenemedi.">
-            </div>
-        </div>
+        <section class="gallery" aria-label="Kütüphane görselleri">
+            <figure>
+                <img src="{{ url_for('static', filename='images/library_images1.png') }}" alt="Kütüphane görseli 1">
+            </figure>
+            <figure>
+                <img src="{{ url_for('static', filename='images/library_images2.png') }}" alt="Kütüphane görseli 2">
+            </figure>
+        </section>
 
         <footer class="footer">
-            <div class="footer-content">
-                <div class="footer-info">
-                    <h3>Geliştirici Bilgileri</h3>
-                    <div class="contact-links">
-                        <a href="https://github.com/firatoz412" target="_blank" title="GitHub">
-                            <i class="fa-brands fa-github"></i>
-                            <span>Github</span>
-                        </a>
-                        <a href="mailto:firatoz412@gmail.com" title="E-posta">
-                            <i class="fa-solid fa-envelope"></i>
-                            <span>E-mail</span>
-                        </a>
-                        <a href="#" target="_blank" title="LinkedIn">
-                            <i class="fa-brands fa-linkedin"></i>
-                            <span>LinkedIn</span>
-                        </a>
-                    </div>
+            <div class="footer-inner">
+                <h2>Geliştirici Bilgileri</h2>
+                <div class="contact-links">
+                    <a href="https://github.com/firatoz412" target="_blank" rel="noopener" title="GitHub">
+                        <i class="fa-brands fa-github"></i>
+                        <span>Github</span>
+                    </a>
+                    <a href="mailto:firatoz412@gmail.com" title="E-posta">
+                        <i class="fa-solid fa-envelope"></i>
+                        <span>E-mail</span>
+                    </a>
+                    <a href="#" target="_blank" rel="noopener" title="LinkedIn">
+                        <i class="fa-brands fa-linkedin"></i>
+                        <span>LinkedIn</span>
+                    </a>
                 </div>
-                <div class="footer-bottom">
-                    <p>&copy; 2025 Kütüphane Yönetim Sistemi.</p>
-                </div>
+                <p class="copyright">&copy; 2025 Kütüphane Yönetim Sistemi.</p>
             </div>
         </footer>
+
     </div>
 </body>
 </html>

@@ -41,7 +41,13 @@
                     <td>{{ penalty["title"] }}</td>
                     <td>{{ penalty["penalty_start_date"].strftime('%d-%m-%Y %H:%M') }}</td>
                     <td>{{ penalty["penalty_end_date"].strftime('%d-%m-%Y %H:%M') }}</td>
-                    <td>{{ penalty["is_returned"] }}</td>
+                    <td>
+                        {% if penalty["is_returned"] %}
+                        iade edildi
+                        {% else %}
+                        iade edilmedi
+                        {% endif%}
+                    </td>
 
                     <td>
                         {% if penalty["penalty_end_date"] > now %}

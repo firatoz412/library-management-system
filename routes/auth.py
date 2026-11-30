@@ -116,7 +116,7 @@ def register():
             if is_json_request:
                 return jsonify({"success": False, "message": "Kayıt olunamadı. Lütfen tekrar deneyin."}), 500
             flash("Kayıt Olunamadı.", "danger")
-            return render_template("egister.html")
+            return render_template("register.html")
         finally:
             cursor.close()
             connection.close()
